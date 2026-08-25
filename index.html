@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codexのはじめかた｜AIM DESIGN</title>
+<meta name="description" content="パソコンにCodexを入れて、AIに話しかけながら仕事ができる状態にするまでの3ステップ。作業場のひな形もここからダウンロードできます。">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+  :root {
+    --ink:        #1B2430;
+    --ink-soft:   #4A5666;
+    --ink-faint:  #7A8698;
+    --ground:     #FBFAF7;
+    --surface:    #FFFFFF;
+    --rule:       #E2E0D9;
+    --accent:     #1F4B7A;
+    --accent-ink: #FFFFFF;
+    --accent-wash:#EDF1F6;
+    --alert:      #A6432F;
+    --alert-wash: #F8EFEC;
+
+    --measure: 44rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink:        #EDEFF2;
+      --ink-soft:   #B3BCC8;
+      --ink-faint:  #808C9C;
+      --ground:     #14181E;
+      --surface:    #1C222B;
+      --rule:       #2E3742;
+      --accent:     #7FAEDC;
+      --accent-ink: #10161D;
+      --accent-wash:#1E2833;
+      --alert:      #E29584;
+      --alert-wash: #2A2020;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ink:        #EDEFF2;
+    --ink-soft:   #B3BCC8;
+    --ink-faint:  #808C9C;
+    --ground:     #14181E;
+    --surface:    #1C222B;
+    --rule:       #2E3742;
+    --accent:     #7FAEDC;
+    --accent-ink: #10161D;
+    --accent-wash:#1E2833;
+    --alert:      #E29584;
+    --alert-wash: #2A2020;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: 19px;
+    line-height: 2.05;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 7vw, 5rem) clamp(1.15rem, 5vw, 2rem) 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.25rem;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead { display: flex; flex-direction: column; gap: 1.1rem; }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.6;
+  }
+
+  h1 {
+    font-family: "Zen Old Mincho", "Yu Mincho", serif;
+    font-weight: 900;
+    font-size: clamp(2.3rem, 8vw, 3.4rem);
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .standfirst {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 2px solid var(--ink);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .meta b { color: var(--ink); font-weight: 700; }
+
+  /* ---------- generic blocks ---------- */
+
+  section { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  h2 {
+    font-family: "Zen Old Mincho", "Yu Mincho", serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    margin: 0;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+
+  p { margin: 0; }
+
+  .lead-note {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  /* ---------- checklist ---------- */
+
+  .checks { display: flex; flex-direction: column; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+
+  .checks li {
+    display: grid;
+    grid-template-columns: 1.9rem 1fr;
+    gap: 0.9rem;
+    align-items: start;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 1.05rem 1.3rem;
+  }
+
+  .box {
+    width: 1.5rem; height: 1.5rem;
+    margin-top: 0.42rem;
+    border: 2px solid var(--accent);
+    border-radius: 2px;
+  }
+
+  .checks strong { display: block; font-weight: 700; line-height: 1.75; }
+  .checks span { display: block; color: var(--ink-soft); font-size: 0.94rem; line-height: 1.85; }
+
+  /* ---------- steps ---------- */
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    counter-reset: step;
+  }
+
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 1.6rem clamp(1.2rem, 4vw, 1.9rem) 1.8rem;
+    display: grid;
+    grid-template-columns: 3.4rem 1fr;
+    gap: 0.5rem 1.15rem;
+    align-items: start;
+  }
+
+  .numeral {
+    grid-row: span 2;
+    font-family: "Zen Old Mincho", "Yu Mincho", serif;
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: 1.15;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 0.2rem;
+  }
+
+  .step h3 {
+    margin: 0;
+    font-size: 1.28rem;
+    font-weight: 700;
+    line-height: 1.65;
+    align-self: center;
+    text-wrap: balance;
+  }
+
+  .step-body { grid-column: 2; display: flex; flex-direction: column; gap: 1rem; }
+
+  .step ol {
+    margin: 0;
+    padding-left: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .step ol li { padding-left: 0.25rem; }
+
+  .step ol li::marker { color: var(--accent); font-weight: 700; }
+
+  kbd {
+    font-family: inherit;
+    font-weight: 700;
+    background: var(--accent-wash);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.08em 0.45em;
+    white-space: nowrap;
+  }
+
+  .aside {
+    background: var(--accent-wash);
+    border-left: 4px solid var(--accent);
+    padding: 0.9rem 1.15rem;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+
+  .aside b { color: var(--ink); }
+
+  .warn {
+    background: var(--alert-wash);
+    border-left: 4px solid var(--alert);
+    padding: 0.9rem 1.15rem;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+  .warn b { color: var(--alert); }
+
+  /* ---------- download ---------- */
+
+  .download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    align-self: flex-start;
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    padding: 0.95rem 1.6rem;
+    border-radius: 2px;
+    border: 2px solid var(--accent);
+    transition: opacity 120ms ease;
+  }
+  .download:hover { opacity: 0.88; }
+  .download:focus-visible { outline: 3px solid var(--alert); outline-offset: 3px; }
+  .download .arrow { font-size: 1.25rem; line-height: 1; }
+  .download-note { font-size: 0.9rem; color: var(--ink-faint); line-height: 1.8; }
+
+  /* ---------- the phrase ---------- */
+
+  .phrase-block {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 2px;
+    padding: clamp(1.6rem, 5vw, 2.2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .phrase-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  .phrase {
+    font-family: "Zen Old Mincho", "Yu Mincho", serif;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 5.2vw, 1.95rem);
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+    background: rgba(255,255,255,0.14);
+    border: 1px dashed currentColor;
+    border-radius: 2px;
+    padding: 0.9rem 1rem;
+  }
+
+  .phrase-note { font-size: 0.95rem; line-height: 1.85; opacity: 0.9; }
+
+  /* ---------- word table ---------- */
+
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+    line-height: 1.85;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle;
+  }
+
+  thead th {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+    font-weight: 700;
+    border-bottom: 2px solid var(--ink);
+    white-space: nowrap;
+  }
+
+  td.say { font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+  /* ---------- promises ---------- */
+
+  .promises { display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+
+  .promises li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.75rem;
+    line-height: 1.9;
+  }
+
+  .promises li::before {
+    content: "○";
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    border-top: 2px solid var(--ink);
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+
+  footer b { color: var(--ink); }
+
+  .sig {
+    font-family: "Zen Old Mincho", "Yu Mincho", serif;
+    font-size: 0.9rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 30rem) {
+    body { font-size: 18px; }
+    .step { grid-template-columns: 1fr; gap: 0.9rem; }
+    .step-body { grid-column: 1; }
+    .numeral { grid-row: auto; text-align: left; width: 2.6rem; font-size: 2.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">AIM DESIGN　導入ガイド</div>
+    <h1>Codexのはじめかた</h1>
+    <p class="standfirst">パソコンに「一緒に仕事をするAI」を入れて、話しかけられる状態にするまで。むずかしい設定はありません。プログラムの知識もいりません。上から順に3つ、そのとおりに進めてください。</p>
+    <div class="meta">
+      <span>所要　<b>15分ほど</b></span>
+      <span>対象　<b>Windowsのパソコン</b></span>
+      <span>用意するもの　<b>いつものChatGPTのアカウント</b></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>はじめる前に、3つだけ確認します</h2>
+    <p>ここでつまずくと先に進めません。<b>当日ではなく、前もって</b>お確かめください。分からないものがあれば、そのまま森本までお知らせいただければ大丈夫です。</p>
+    <ul class="checks">
+      <li>
+        <div class="box"></div>
+        <div>
+          <strong>ChatGPTが有料プラン（Plus）になっている</strong>
+          <span>Codexを使うには、ChatGPTの有料プラン（月20米ドルほど）が必要です。無料のままだと入れても動きません。ご自分のプランが分からないときは、ChatGPTの画面の左下にお名前が出ているところを押すと確認できます。</span>
+        </div>
+      </li>
+      <li>
+        <div class="box"></div>
+        <div>
+          <strong>パソコンが Windows 10（22H2以降）か Windows 11</strong>
+          <span>空き容量は5GBほど必要です。ふだんお使いのパソコンであれば、まず問題ありません。</span>
+        </div>
+      </li>
+      <li>
+        <div class="box"></div>
+        <div>
+          <strong>そのパソコンに、ご自分でアプリを入れられる</strong>
+          <span>職場のパソコンだと、新しいアプリを入れるのに許可が要ることがあります。「アプリのインストールがブロックされました」と出る場合は、先に情報担当の方にご相談ください。</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>手順は3つです</h2>
+
+    <div class="steps">
+
+      <article class="step">
+        <div class="numeral">1</div>
+        <h3>Codexをパソコンに入れる</h3>
+        <div class="step-body">
+          <ol>
+            <li>ブラウザで <kbd>chatgpt.com/codex</kbd> を開きます。</li>
+            <li>Windows版のダウンロードのボタンを押します。</li>
+            <li>ダウンロードされたファイルを開きます（画面の下か右上に出てきます）。</li>
+            <li>「このアプリがデバイスに変更を加えることを許可しますか？」と聞かれたら <kbd>はい</kbd> を押します。</li>
+          </ol>
+          <div class="aside">Microsoft Store（青い買い物袋のアイコン）で「<b>OpenAI Codex</b>」と検索して入れる方法もあります。やりやすいほうでかまいません。</div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="numeral">2</div>
+        <h3>いつものChatGPTでサインインする</h3>
+        <div class="step-body">
+          <ol>
+            <li>入れたCodexを開きます。</li>
+            <li><kbd>Sign in with ChatGPT</kbd>（ChatGPTでサインイン）を押します。</li>
+            <li>ブラウザが自動で開くので、<b>ふだん使っているChatGPTのアカウント</b>でログインします。</li>
+            <li>ログインが終わると、ひとりでにCodexの画面に戻ります。</li>
+          </ol>
+          <div class="warn"><b>ここで新しくアカウントを作らないでください。</b>いつものChatGPTと同じアカウントでないと、有料プランが引き継がれません。</div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="numeral">3</div>
+        <h3>作業場をダウンロードして、開く</h3>
+        <div class="step-body">
+          <a class="download" href="%E4%BD%9C%E6%A5%AD%E5%A0%B4%E3%81%AE%E3%82%82%E3%81%A8.zip" download>
+            <span class="arrow">↓</span><span>作業場のもと（ZIP）をダウンロード</span>
+          </a>
+          <p class="download-note">13KB ほどの小さなファイルです。中身は空のフォルダと説明書だけなので、安心してお使いください。</p>
+          <ol>
+            <li>上のボタンを押して、ファイルを保存します。</li>
+            <li>保存されたファイルを<b>右クリック</b>して、<kbd>すべて展開</kbd> を選びます。</li>
+            <li>出てきた <kbd>わたしの作業場</kbd> というフォルダを、<b>デスクトップ</b>に移します。</li>
+            <li>Codexの画面で <kbd>フォルダを開く</kbd> を選び、いま置いた「わたしの作業場」を指定します。</li>
+          </ol>
+          <div class="aside">この「作業場」が、これからの仕事場です。中身は<b>触らなくて大丈夫</b>です。どこに何を置くかは、AIのほうで面倒を見ます。</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>最後に、この一言を打ちます</h2>
+    <div class="phrase-block">
+      <div class="phrase-label">入力欄に、そのまま</div>
+      <div class="phrase">セットアップを始めてください</div>
+      <p class="phrase-note">送信すると、ここから先はAIが順番に案内します。<br>聞かれたことに、ふだんの言葉で答えていくだけで終わります。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>そのあと、覚えるのは4つだけです</h2>
+    <p>セットアップの最後に、あなたの仕事に合わせた「合言葉」が4つ決まります。だいたい、こういう形になります。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>したいこと</th><th>そのまま打つ言葉</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>いちばん多い仕事をしたい</td><td class="say">〈仕事の名前〉をやりたい</td></tr>
+          <tr><td>2つめの仕事をしたい</td><td class="say">〈仕事の名前〉をやりたい</td></tr>
+          <tr><td>今日の記録を残したい</td><td class="say">今日やったことを日誌に書いて</td></tr>
+          <tr><td>迷子になった</td><td class="say">分からなくなった</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>これ以外は、ふだんの日本語で話しかけてください。ていねいに書かなくてかまいませんし、途中で「やっぱりこうしたい」と変えても大丈夫です。</p>
+  </section>
+
+  <section>
+    <h2>3つ、お約束します</h2>
+    <ul class="promises">
+      <li>AIが<b>勝手に投稿したり送信したりすることはありません</b>。最後のボタンは必ずあなたが押します。</li>
+      <li>AIが<b>勝手にファイルを消すことはありません</b>。消すときは必ず先にお尋ねします。</li>
+      <li>もし何かおかしくなっても、<b>元に戻せます</b>。古いものは「90_終わったもの」というフォルダに残ります。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><b>うまくいかないときは、粘らないでください。</b>2回試してだめなら、その画面のまま森本までご連絡ください。画面の写真を1枚いただければ、たいていのことは分かります。</p>
+    <p>また、Codexの画面で <b>「分からなくなった」</b> と打っていただくと、いまどこにいるか・次に何をすればいいかを、AIが3行でお伝えします。</p>
+    <p class="sig">AIM DESIGN　森本雄紀　／　2026年8月</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
